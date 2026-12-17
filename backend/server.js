@@ -1,0 +1,35 @@
+// ECONNREFUSED error solution -
+// Normally, Node.js uses your system's configured DNS resolver.
+// We're explicitly telling Node.js to use Google's public DNS servers instead:
+// - 8.8.8.8
+// - 8.8.4.4
+// This can bypass problems with your default DNS resolver.
+const dns = require("node:dns");
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
+
+// code starts from here
+require("dotenv").config();
+
+const connectDB = require("./config/db.js");
+const express = require("express");
+const cors = require("cors");
+
+connectDB();
+const app = express();
+
+// Middlewares
+
+app.use(cors());
+app.use(express.json());
+
+// test route
+app.get("/", (req, res) => {
+  res.send("library management system test API is running");
+});
+
+// Server
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => {
+  console.log(`server is running on port: ${PORT}`);
+});
