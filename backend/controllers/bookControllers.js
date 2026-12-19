@@ -10,7 +10,7 @@ const bookModel = require("../models/Book");
 
 async function getAllBooks(req, res) {
   try {
-    const books = await bookModel.find({});
+    const books = await bookModel.find({}).populate('category');
     res.status(200).json(books);
   } catch (error) {
     console.error("book controllers error : ", error);
@@ -22,7 +22,7 @@ async function getAllBooks(req, res) {
 
 async function getBookById(req, res) {
   try {
-    const book = await bookModel.findById(req.params.id);
+    const book = await bookModel.findById(req.params.id).populate('category');
 
     if (!book) {
       res.status(404).json({
