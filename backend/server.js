@@ -14,7 +14,7 @@ const connectDB = require("./config/db.js");
 const express = require("express");
 const cors = require("cors");
 const categoryRoutes = require("./routes/categoryRoutes.js");
-
+const bookRouters = require("./routes/bookRouters.js");
 
 connectDB();
 const app = express();
@@ -24,7 +24,8 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use('/api/categories', categoryRoutes);
+app.use("/api/categories", categoryRoutes);
+app.use("/api/books", bookRouters);
 
 // test route
 app.get("/", (req, res) => {
