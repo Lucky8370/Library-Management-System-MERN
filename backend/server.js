@@ -13,6 +13,8 @@ require("dotenv").config();
 const connectDB = require("./config/db.js");
 const express = require("express");
 const cors = require("cors");
+const categoryRoutes = require("./routes/categoryRoutes.js");
+
 
 connectDB();
 const app = express();
@@ -21,6 +23,7 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use('/api/categories', categoryRoutes);
 
 // test route
 app.get("/", (req, res) => {
