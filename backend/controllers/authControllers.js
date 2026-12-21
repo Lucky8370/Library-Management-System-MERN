@@ -1,4 +1,5 @@
 const bcrypt = require("bcryptjs");
+const jwt = require("jsonwebtoken");
 const usersModel = require("../models/User");
 
 async function registerUser(req, res) {
@@ -34,8 +35,41 @@ async function registerUser(req, res) {
   }
 }
 
+async function loginUser(req, res) {
+  try {
+    const { email, password } = req.body;
+
+    const user = await usersModel.findOne({ email });
+    if (!user) {
+      res.status(401).json({ message: "Invalid credentials" });
+      return;
+    }
+
+    const isValid = await bcrypt.compare(password, user.password);
+    if (!isValid) {
+      res.status(401).json({ message: "Invalid credentials" });
+      return;
+    }
+
+    const accessToken = jwt.sign(
+      {
+        id: user._id,
+        role: user.role,
+      },
+      process.env.ACCESS_TOKEN_SECRET,
+      { expiresIn: "1d" },
+    );
+
+    res.status(200).json({ message: "Successfully logged in", accessToken });
+  } catch (error) {
+    console.error("error in loginUserController", error);
+    res.status(500).json({ message: "error in userControllers" });
+  }
+}
+
 const authControllers = {
   registerUser,
+  loginUser,
 };
 
 module.exports = authControllers;

@@ -1,12 +1,12 @@
-const express = require('express');
-const authControllers = require('../controllers/authControllers')
+const express = require("express");
+const authControllers = require("../controllers/authControllers");
 
 const router = express.Router();
 
-
 // create
 
-router.post('/', authControllers.registerUser);
+router.post("/register", authControllers.registerUser);
+router.post("/login", authControllers.loginUser);
 
 // update
 
@@ -14,4 +14,4 @@ router.post('/', authControllers.registerUser);
 
 // delete
 
-module.exports = router
+module.exports = router;
