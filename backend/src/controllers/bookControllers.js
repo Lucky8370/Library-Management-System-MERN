@@ -7,6 +7,8 @@
 // | DELETE | `/api/books/:id` | Delete book |
 
 const bookModel = require("../models/Book");
+const categoryModel = require("../models/Category");
+const mongoose = require("mongoose");
 
 async function getAllBooks(req, res) {
   try {
@@ -22,6 +24,12 @@ async function getAllBooks(req, res) {
 
 async function getBookById(req, res) {
   try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(400).json({
+        message: "invalid book ID",
+      });
+    }
+
     const book = await bookModel.findById(req.params.id).populate('category');
 
     if (!book) {
@@ -42,6 +50,19 @@ async function getBookById(req, res) {
 
 async function addBook(req, res) {
   try {
+    if (!mongoose.isValidObjectId(req.body.category)) {
+      return res.status(400).json({
+        message: "invalid category reference",
+      });
+    }
+
+    const category = await categoryModel.findById(req.body.category);
+    if (!category) {
+      return res.status(404).json({
+        message: "category not found",
+      });
+    }
+
     const book = await bookModel.create(req.body);
 
     res.status(201).json(book);

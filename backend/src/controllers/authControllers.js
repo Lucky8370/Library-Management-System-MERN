@@ -6,6 +6,12 @@ async function registerUser(req, res) {
   try {
     const { name, phone, email, password } = req.body;
 
+    if (!name || !email || !password) {
+      return res.status(400).json({
+        message: "name, email and password are required",
+      });
+    }
+
     const emailExists = await usersModel.findOne({ email });
     if (!emailExists) {
       const hash = await bcrypt.hash(password, 12);

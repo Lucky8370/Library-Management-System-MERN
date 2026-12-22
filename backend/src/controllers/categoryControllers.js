@@ -40,6 +40,11 @@ async function getCategoryById(req, res) {
 
 async function createCategory(req, res) {
   try {
+    if (!req.body.name) {
+      return res.status(400).json({
+        message: "category name is required",
+      });
+    }
     const category = await categoryModel.create(req.body);
     res.status(201).json(category);
   } catch (error) {
