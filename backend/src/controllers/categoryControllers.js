@@ -79,7 +79,7 @@ async function deleteCategory(req, res) {
   try {
     const id = req.params.id
     const updatedData = req.body
-    const category = await categoryModel.findByIdAndDelete(id, updatedData , { new: true , runValidators: true});
+    const category = await categoryModel.findByIdAndDelete(id, { new: true , runValidators: true});
 
     if (!category) {
         res.status(404).json({

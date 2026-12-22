@@ -45,7 +45,7 @@ const bookSchema = new mongoose.Schema(
     availableCopies: {
       type: Number,
       min: 0,
-      default: 0,
+      default: 1,
       required: true,
     },
     coverImage: {
