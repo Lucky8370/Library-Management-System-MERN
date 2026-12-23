@@ -1,0 +1,21 @@
+:root {
+  --bs-primary: #1e40af;
+  --bs-primary-rgb: 30, 64, 175;
+
+  --primary-color: #1e40af;
+  --secondary-color: #0f172a;
+  --background-color: #f1f3ff;
+  --text-color: #111827;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
