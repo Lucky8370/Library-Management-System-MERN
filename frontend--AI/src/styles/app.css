@@ -1,11 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
 
 /* =========================================
    GLOBAL STYLES
 ========================================= */
 
 :root {
-  font-family: 'DM Sans', sans-serif;
+  font-family: "DM Sans", sans-serif;
   color: #202b43;
   background: #f5f7fc;
   font-synthesis: none;
@@ -24,7 +24,7 @@
 body {
   margin: 0;
   background: #f5f7fc;
-  font-family: 'DM Sans', sans-serif;
+  font-family: "DM Sans", sans-serif;
   font-size: 14px;
   color: #26324a;
 }
@@ -261,7 +261,9 @@ a {
 }
 
 .page-heading h1 {
-  font: 800 25px 'Manrope', sans-serif;
+  font:
+    800 25px "Manrope",
+    sans-serif;
   color: #1d2943;
   margin: 0;
   display: flex;
@@ -342,13 +344,13 @@ a {
   overflow: hidden;
   display: flex;
   min-height: 218px;
-  box-shadow: 0 3px 12px rgba(31, 48, 91, .025);
-  transition: .18s;
+  box-shadow: 0 3px 12px rgba(31, 48, 91, 0.025);
+  transition: 0.18s;
 }
 
 .book-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(31, 48, 91, .08);
+  box-shadow: 0 8px 24px rgba(31, 48, 91, 0.08);
 }
 
 .book-cover {
@@ -383,7 +385,7 @@ a {
 }
 
 .cover-fallback span {
-  font: 700 12px 'Manrope';
+  font: 700 12px "Manrope";
   max-width: 100%;
   overflow-wrap: anywhere;
 }
@@ -407,7 +409,9 @@ a {
 }
 
 .book-card h3 {
-  font: 800 14px 'Manrope', sans-serif;
+  font:
+    800 14px "Manrope",
+    sans-serif;
   color: #202c45;
   margin: 10px 0 4px;
   line-height: 1.35;
@@ -519,7 +523,7 @@ a {
   background: #fff;
   border: 1px solid var(--border);
   border-radius: 11px;
-  box-shadow: 0 3px 12px rgba(31, 48, 91, .025);
+  box-shadow: 0 3px 12px rgba(31, 48, 91, 0.025);
 }
 
 .form-card {
@@ -661,7 +665,7 @@ a {
 }
 
 .detail-title-row h2 {
-  font: 800 23px 'Manrope';
+  font: 800 23px "Manrope";
   margin: 12px 0 4px;
   color: #202b44;
 }
@@ -713,7 +717,7 @@ a {
 }
 
 .description-block h5 {
-  font: 700 13px 'Manrope';
+  font: 700 13px "Manrope";
   margin-bottom: 7px;
 }
 
@@ -774,7 +778,7 @@ a {
 }
 
 .table-card-head b {
-  font: 700 13px 'Manrope';
+  font: 700 13px "Manrope";
   color: #293650;
 }
 
@@ -793,7 +797,7 @@ a {
   background: #f8f9fc;
   color: #7f8aa0;
   font-size: 9px;
-  letter-spacing: .4px;
+  letter-spacing: 0.4px;
   text-transform: uppercase;
   font-weight: 700;
   padding: 13px 15px;
@@ -923,7 +927,7 @@ a {
 }
 
 .stat-card b {
-  font: 800 21px 'Manrope';
+  font: 800 21px "Manrope";
   color: #27344d;
 }
 
@@ -1066,7 +1070,7 @@ a {
 }
 
 .confirm-card h5 {
-  font: 800 16px 'Manrope';
+  font: 800 16px "Manrope";
   color: #27334c;
 }
 
@@ -1125,7 +1129,7 @@ a {
 .auth-page {
   min-height: 100vh;
   display: grid;
-  grid-template-columns: 1.08fr .92fr;
+  grid-template-columns: 1.08fr 0.92fr;
   background: #f5f6fc;
 }
 
@@ -1148,7 +1152,7 @@ a {
   gap: 14px;
   font-size: 19px;
   line-height: 1.2;
-  font-family: 'Manrope';
+  font-family: "Manrope";
 }
 
 .auth-brand svg {
@@ -1165,7 +1169,7 @@ a {
 }
 
 .auth-visual-copy h1 {
-  font: 800 clamp(40px, 4.5vw, 64px)/1.12 'Manrope';
+  font: 800 clamp(40px, 4.5vw, 64px)/1.12 "Manrope";
   letter-spacing: -1.8px;
   margin-bottom: 22px;
 }
@@ -1257,7 +1261,7 @@ a {
 /* AUTH HEADINGS */
 
 .auth-card h2 {
-  font: 800 32px 'Manrope';
+  font: 800 32px "Manrope";
   color: #202c45;
   margin: 0;
 }
@@ -1351,7 +1355,7 @@ a {
 .auth-mobile-brand {
   align-items: center;
   gap: 8px;
-  font: 700 15px 'Manrope';
+  font: 700 15px "Manrope";
   color: #1f2b45;
   margin-bottom: 25px;
 }
@@ -1361,7 +1365,6 @@ a {
 ========================================= */
 
 @media (max-width: 1150px) {
-
   .book-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1394,10 +1397,9 @@ a {
 /* TABLET */
 
 @media (max-width: 800px) {
-
   .sidebar {
     transform: translateX(-100%);
-    transition: transform .2s;
+    transition: transform 0.2s;
     width: 250px;
   }
 
@@ -1521,7 +1523,6 @@ a {
 /* MOBILE */
 
 @media (max-width: 540px) {
-
   .page-heading {
     align-items: flex-start;
     flex-direction: column;
